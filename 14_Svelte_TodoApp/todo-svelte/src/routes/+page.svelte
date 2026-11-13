@@ -1,12 +1,16 @@
 <script>
-  // svelte-ignore non_reactive_update
-  let todoText = "";
+
+  let todoText = $state("");
   // @ts-ignore
   let todoItems = $state([]);
 
   function addTodo() {
-    console.log(todoText)
-    todoItems.push(todoText);
+    const todo = {
+      text: todoText,
+      date: new Date().toLocaleString("en-IE"),
+    }
+    todoItems.push(todo);
+    todoText = "";
   }
 </script>
 
@@ -43,17 +47,20 @@
 </div>
 
 <!-- Table of todos -->
+
  <div class="section box">
   <table class="table is-fullwidth">
     <thead>
       <tr>
         <th>Task</th>
+        <th>Date</th>
       </tr>
     </thead>
     <tbody>
       {#each todoItems as todo}
         <tr>
-          <td>{todo}</td>
+          <td>{todo.text}</td>
+          <td>{todo.date}</td>
         </tr>
       {/each}
     </tbody>
