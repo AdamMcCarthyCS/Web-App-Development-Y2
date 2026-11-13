@@ -3,7 +3,8 @@
   let todoText = $state("");
   // @ts-ignore
   let todoItems = $state([]);
-  let doneItems = [];
+  // @ts-ignore
+  let doneItems = $state([]);
 
   function addTodo() {
     const todo = {
@@ -76,7 +77,7 @@
       </tr>
     </thead>
     <tbody>
-      {#each todoItems as todo}
+      {#each todoItems as todo (todo.id)}
         <tr>
           <td>{todo.text}</td>
           <td>{todo.date}</td>
@@ -98,11 +99,10 @@
       </tr>
     </thead>
     <tbody>
-      {#each doneItems as todo}
+      {#each doneItems as todo (todo.id)}
         <tr>
           <td>{todo.text}</td>
           <td>{todo.date}</td>
-          <td><button onclick={() => deleteTodo(todo.id)} class="button">delete</button></td>
         </tr>
       {/each}
     </tbody>
