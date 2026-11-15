@@ -1,5 +1,7 @@
 <!--Declare a name variable-->
 <script lang="js">
+  import Other from './Other.svelte';
+
   let name = 'Svelte';
   let src = 'src/lib/assets/favicon.svg'
 </script>
@@ -15,4 +17,5 @@
 <h1>
   Hello {name.toUpperCase()}!
 </h1>
+<Other/>
 <img src="{src}" alt="">
