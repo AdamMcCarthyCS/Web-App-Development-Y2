@@ -1,7 +1,7 @@
-<script>
-  import Counter from './Counter.svelte'
+<script lang='js'>
+  // @ts-nocheck
+  import Nested from './Nested.svelte';
 </script>
 
-<Counter />
-<Counter />
-<Counter />
+<Nested answer={42} />
+<Nested />
