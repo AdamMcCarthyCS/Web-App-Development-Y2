@@ -1,20 +1,21 @@
 <script>
-  let count = $state(0);
+// @ts-nocheck
 
-  function increment() {
-    count += 1; 
-  }
+  const colours = ['red', 'orange', 'yellow', 'green', 'blue', 'indigo', 'violet'];
+  let selected = $state(colours[0]);
 </script>
 
-<button onclick={increment}>
-  Clicked {count}
-  {count === 1 ? 'time' : 'times'}
-</button>
+<h1 style="color: {selected}">Pick a colour</h1>
 
-{#if count > 10}
-  <p>{count} is greater than 10</p>
-{:else if count <= 5}
-  <p>{count} is less than or equal to 5</p>
-{:else}
-  <p>{count} is between 6 and 10</p>
-{/if}
+<div>
+  {#each colours as colour }
+  <button 
+  style="background: {colour}" 
+  aria-label="{colour}"
+  aria-current={selected === {colour}}
+  onclick={() => selected = colour}>
+    {colour}
+</button>
+  {/each}
+</div>
+
