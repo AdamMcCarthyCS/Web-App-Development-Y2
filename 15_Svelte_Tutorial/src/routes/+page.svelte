@@ -1,21 +1,19 @@
 <script>
-// @ts-nocheck
+  import Thing from './Thing.svelte'
 
-  const colours = ['red', 'orange', 'yellow', 'green', 'blue', 'indigo', 'violet'];
-  let selected = $state(colours[0]);
+  let things = $state([
+    { id: 1, name: 'apple'},
+    { id: 2, name: 'banana'},
+    { id: 3, name: 'carrot'},
+    { id: 4, name: 'doughnut'},
+    { id: 5, name: 'egg'},
+  ]);
 </script>
 
-<h1 style="color: {selected}">Pick a colour</h1>
-
-<div>
-  {#each colours as colour }
-  <button 
-  style="background: {colour}" 
-  aria-label="{colour}"
-  aria-current={selected === {colour}}
-  onclick={() => selected = colour}>
-    {colour}
+<button onclick={() => things.shift() }>
+  Remove first thing
 </button>
-  {/each}
-</div>
 
+{#each things as thing (thing.id)}
+  <Thing name={thing.name} />
+{/each}
