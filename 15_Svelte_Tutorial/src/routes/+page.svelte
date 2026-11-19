@@ -1,13 +1,21 @@
 <script>
-// @ts-nocheck
-  import Stepper from './Stepper.svelte'
+    import { onMount } from 'svelte';
+    import BigRedButton from './BigRedButton.svelte';
+    import horn from './horn.mp3';
 
-  let value = $state(0);
+    // @ts-ignore
+    let audio;
+
+    onMount(() => {
+        audio = new Audio(horn);
+    });
+
+    function honk() {
+        // @ts-ignore
+        audio.load();
+        // @ts-ignore
+        audio.play();
+    }
 </script>
 
-<p>The current value is {value}</p>
-
-<Stepper
-  increment={() => value++}
-  decrement={() => value--}
-/>
+<BigRedButton onclick={honk} />
