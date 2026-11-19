@@ -1,23 +1,7 @@
-<script>
-  let m = $state({ x: 0, y: 0});
-
-</script>
-
-<div onpointermove={(event) => {
-  m.x = event.clientX;
-  m.y = event.clientY;
-}} 
-role="presentation">
-  The pointer is at {Math.round(m.x)} x {Math.round(m.y)}
+<div onkeydowncapture={(e) => alert(`<div> ${e.key}`)} role="presentation">
+  <input onkeydowncapture={(e) => alert(`<input> ${e.key}`)}/>
 </div>
 
-<style>
-  div {
-    position: fixed;
-    left: 0;
-    top: 0;
-    width: 100%;
-    height: 100%;
-    padding: 1rem;
-  }
-</style>
+<!--
+An alternative form of event propagation is event capture. This is like event bubbling but the order is reversed: instead of the event firing first on the innermost element targeted, and then on successively less nested elements, the event fires first on the least nested element, and then on successively more nested elements, until the target is reached.
+-->
