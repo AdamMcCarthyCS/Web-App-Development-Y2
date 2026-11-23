@@ -9,6 +9,9 @@ export const webRoutes = [
   { method: "POST", path: "/register", config: accountsController.signup },
   { method: "POST", path: "/authenticate", config: accountsController.login },
 
+  { method: "POST", path: "/donate", config: donationsController.donate },
+  { method: "GET", path: "/report", config: donationsController.report },
+
   { method: "GET", path: "/donate", config: donationsController.index },
 
   {
