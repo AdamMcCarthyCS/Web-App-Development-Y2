@@ -47,6 +47,7 @@ function initSecurityStrategies(server) {
             password: process.env.cookie_password,
             isSecure: false,
         },
+        // returns unauthorized route request to landing page
         redirectTo: "/",
         validate: accountsController.validate,
     })
