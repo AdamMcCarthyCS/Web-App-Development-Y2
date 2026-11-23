@@ -5,6 +5,8 @@
       <th>Method</th>
       <th>Candidate</th>
       <th>Donor</th>
+      <th>Latitude</th>
+      <th>Longitude</th>
     </thead>
     <tbody>
       {{#each donations}}
@@ -20,6 +22,12 @@
         </td>
         <td>
           {{donor}}
+        </td>
+        <td>
+          {{lat}}
+        </td>
+        <td>
+          {{lng}}
         </td>
       </tr>
       {{/each}}
