@@ -37,10 +37,16 @@ export const donationsController = {
     handler: async function (request, h) {
       const loggedInUser = request.auth.credentials;
       const donations = await db.donationStore.find();
+      let totalDonations = 0;
+      for (let i = 0; i < donations.length; i += 1) {
+        totalDonations += donations[i].amount;
+      }
+
       return h.view("report", {
         title: "Report",
         user: loggedInUser,
         donations: donations,
+        totalDonations: totalDonations,
       });
     },
   },
