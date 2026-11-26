@@ -1,17 +1,23 @@
 {
-  "name": "donation-hapi",
+  "name": "donation-hapi-ts",
   "version": "0.3.0",
-  "description": "",
-  "main": "src/server.js",
+  "description": "First Typescript version of Donation",
+  "main": "dist/server.js",
   "type": "module",
-  "scripts": {
-    "start": "node src/server.js ",
-    "dev": "./node_modules/.bin/nodemon src/server.js  --ignore 'src/models/json/*.json'",
-    "lint": "./node_modules/.bin/eslint . --ext .js"
+    "scripts": {
+    "build": "tsc -p tsconfig.json && mkdir -p dist/views dist/public && cp -R src/views/* dist/views/ && cp -R public/* dist/public/",
+    "start": "npm run build && node dist/server.js",
+    "dev": "tsx watch src/server.ts",
+    "lint": "./node_modules/.bin/eslint src --ext .ts"
   },
+
   "author": "",
   "license": "ISC",
   "devDependencies": {
+    "@types/hapi__cookie": "^12.0.5",
+    "@types/node": "^26.6.6",
+    "@typescript-eslint/eslint-plugin": "^8.73.0",
+    "@typescript-eslint/parser": "^8.73.0",
     "eslint": "8.57.1",
     "eslint-config-airbnb-base": "^15.0.0",
     "eslint-config-prettier": "^10.1.8",
