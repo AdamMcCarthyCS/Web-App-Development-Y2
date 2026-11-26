@@ -1,4 +1,5 @@
 import { DonationMongoose } from "./donation.js";
+import { Donation } from "../../types/donation-types.js"
 
 export const donationStore = {
   async find() {
@@ -10,12 +11,12 @@ export const donationStore = {
     return donations;
   },
 
-  async findBy(id) {
+  async findBy(id: string) {
     const donations = await DonationMongoose.find({ candidate: id });
     return donations;
   },
 
-  async add(donation) {
+  async add(donation: Donation) {
     let newDonation = new DonationMongoose({ ...donation });
     await newDonation.save();
     // @ts-ignore

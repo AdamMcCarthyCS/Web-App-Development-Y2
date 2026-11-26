@@ -1,4 +1,5 @@
 import { UserMongoose } from "./user.js";
+import { User } from "../../types/donation-types.js"
 
 export const userStore = {
   async find() {
@@ -6,7 +7,7 @@ export const userStore = {
     return users;
   },
 
-  async findOne(id) {
+  async findOne(id: string) {
     if (id) {
       const user = await UserMongoose.findOne({ _id: id }).lean();
       return user;
@@ -14,18 +15,18 @@ export const userStore = {
     return null;
   },
 
-  async add(user) {
+  async add(user: User) {
     const newUser = new UserMongoose(user);
     const userObj = await newUser.save();
     return userObj;
   },
 
-  async findBy(email) {
+  async findBy(email: string) {
     const user = await UserMongoose.findOne({ email: email }).lean();
     return user;
   },
 
-  async deleteOne(id) {
+  async deleteOne(id: string) {
     try {
       await UserMongoose.deleteOne({ _id: id });
     } catch (error) {
