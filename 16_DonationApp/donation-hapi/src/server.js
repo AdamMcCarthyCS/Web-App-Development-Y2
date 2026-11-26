@@ -15,62 +15,61 @@ const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
 function importEnvs() {
-    const result = dotenv.config();
-    if (result.error) {
-        console.log(result.error.message);
-        process.exit(1);
-    }
+  const result = dotenv.config();
+  if (result.error) {
+    console.log(result.error.message);
+    process.exit(1);
+  }
 }
 
 async function initPlugins(server) {
-    await server.register(Inert);
-    await server.register(Vision);
-    await server.register(Cookie);
+  await server.register(Inert);
+  await server.register(Vision);
+  await server.register(Cookie);
 
-    server.views({
-        engines: {
-            hbs: Handlebars,
-        },
-        relativeTo: __dirname,
-        path: "./views",
-        layoutPath: "./views",
-        partialsPath: "./views/partials",
-        layout: true,
-        isCached: false,
-    });
+  server.views({
+    engines: {
+      hbs: Handlebars,
+    },
+    relativeTo: __dirname,
+    path: "./views",
+    layoutPath: "./views",
+    partialsPath: "./views/partials",
+    layout: true,
+    isCached: false,
+  });
 }
 
 function initSecurityStrategies(server) {
-    server.auth.strategy("session", "cookie", {
-        cookie: {
-            name: process.env.cookie_name,
-            password: process.env.cookie_password,
-            isSecure: false,
-        },
-        // returns unauthorized route request to landing page
-        redirectTo: "/",
-        validate: accountsController.validate,
-    })
-    server.auth.default("session")
+  server.auth.strategy("session", "cookie", {
+    cookie: {
+      name: process.env.cookie_name,
+      password: process.env.cookie_password,
+      isSecure: false,
+    },
+    redirectTo: "/",
+    validate: accountsController.validate,
+  });
+  server.auth.default("session");
 }
 
 async function init() {
-    importEnvs();
-    const server = Hapi.server({
-        port: process.env.PORT || 4000,
-        routes: { cors: true },
-    });
-    await initPlugins(server);
-    initSecurityStrategies(server);
-    connectDb("mongo");
-    server.route(webRoutes);
-    await server.start();
-    console.log(`Server running at: ${server.info.uri}`);
+  importEnvs();
+  const server = Hapi.server({
+    port: process.env.PORT || 4000,
+    routes: { cors: true },
+  });
+  await initPlugins(server);
+  initSecurityStrategies(server);
+  connectDb("mongo");
+  server.route(webRoutes);
+  await server.start();
+  console.log(`Server running at: ${server.info.uri}`);
 }
 
 process.on("unhandledRejection", (err) => {
-    console.log(err);
-    process.exit(1);
-})
+  console.log(err);
+  process.exit(1);
+});
 
 await init();
