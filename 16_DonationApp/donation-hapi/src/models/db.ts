@@ -1,4 +1,4 @@
-import { Db} from "../types/donation-types"
+import { Db} from "../types/db-types"
 import { connectMongo } from "./mongo/connect.js";
 
 export const db: Db = {

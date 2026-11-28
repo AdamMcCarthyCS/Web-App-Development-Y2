@@ -12,8 +12,8 @@ const donationSchema = new Schema<Donation>({
     type: Schema.Types.ObjectId,
     ref: "Candidate",
   },
-  lat: String,
-  lng: String,
+  lat: Number,
+  lng: Number,
 });
 
 export const DonationMongoose = model("Donation", donationSchema);

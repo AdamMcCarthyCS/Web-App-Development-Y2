@@ -1,3 +1,7 @@
+import { userStore } from "../models/mongo/user-store"
+import { candidateStore } from "../models/mongo/candidate-store"
+import { donationStore } from "../models/mongo/donation-store";
+
 export type User = {
   firstName: string,
   lastName: string,
@@ -22,8 +26,6 @@ export interface Donation {
   lng: number;
 };
 
-export type Db = {
-  userStore: any,
-  candidateStore: any,
-  donationStore: any,
-};
+export type Session = {
+  id: string,
+}

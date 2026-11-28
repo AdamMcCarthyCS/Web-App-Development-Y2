@@ -1,5 +1,6 @@
 import { Request, ResponseToolkit } from "@hapi/hapi"
 import { db } from "../models/db.js";
+import { Session } from "../types/donation-types.js"
 
 export const accountsController = {
   index: {
@@ -18,7 +19,11 @@ export const accountsController = {
     auth: false,
     handler: async function (request: Request, h: ResponseToolkit) {
       const user = request.payload as any;
-      await db.userStore.add(user);
+      const userStore = db.userStore;
+      if (!userStore) {
+        throw new Error("Database is not connected");
+      }
+      await userStore.add(user);
       return h.redirect("/");
     },
   },
@@ -32,7 +37,11 @@ export const accountsController = {
     auth: false,
     handler: async function (request: Request, h: ResponseToolkit) {
       const { email, password } = request.payload as any;
-      const user = await db.userStore.findBy(email);
+      const userStore = db.userStore;
+      if (!userStore) {
+        throw new Error("Database is not connected");
+      }
+      const user = await userStore.findBy(email);
       if (!user || user.password !== password) {
         return h.redirect("/");
       }
@@ -47,8 +56,12 @@ export const accountsController = {
     },
   },
 
-  async validate(request: Request, session: any) {
-    const user = await db.userStore.findOne(session.id);
+  async validate(request: Request, session: Session) {
+    const userStore = db.userStore;
+    if (!userStore) {
+      return { isValid: false };
+    }
+    const user = await userStore.findOne(session.id);
     if (!user) {
       return { isValid: false };
     }
