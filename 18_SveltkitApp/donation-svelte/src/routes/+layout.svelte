@@ -1,12 +1,16 @@
-<script lang="ts">
-	import favicon from '#lib/assets/favicon.svg';
-	import type { LayoutProps } from './$types';
 
-	let { children }: LayoutProps = $props();
+<script lang="ts">
+  let { children } = $props();
 </script>
 
-<svelte:head>
-	<link rel="icon" href={favicon} />
-</svelte:head>
-
-{@render children()}
+<div class="container">
+  <div class="tabs notification is-primary">
+    <ul>
+      <li><a href="/">Start</a></li>
+      <li><a href="/login">Login</a></li>
+      <li><a href="/signup">Signup</a></li>
+    </ul>
+  </div>
+  <!-- eslint-disable-next-line @typescript-eslint/no-unsafe-call -->
+  {@render children()}
+</div>
