@@ -13,6 +13,8 @@
     if (success) {
       // eslint-disable-next-line @typescript-eslint/no-floating-promises
       goto("/donate");
+    } else if (email === "" || password === "") {
+      message = "Please enter an email address and password";
     } else {
       message = "Invalid Credentials";
     }
