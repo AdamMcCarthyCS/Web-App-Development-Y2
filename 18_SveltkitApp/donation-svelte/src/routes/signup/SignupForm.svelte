@@ -16,6 +16,8 @@
     if (success) {
       // eslint-disable-next-line @typescript-eslint/no-floating-promises
       goto("/donate");
+    } else if (firstName === "" || lastName === "" || email === "" || password === ""){
+      message = "Please enter a first name, last name, email, and password"
     } else {
       message = "Error Trying to sign up";
     }
