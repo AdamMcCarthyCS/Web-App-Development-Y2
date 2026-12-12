@@ -1,5 +1,6 @@
 <script lang="ts">
   import { goto } from "$app/navigation";
+  import { loggedInUser } from "#lib/runes.svelte.js"
   import UserCredentials from "#lib/ui/UserCredentials.svelte";
   import CommonForm from "#lib/ui/CommonForm.svelte"
 
@@ -9,8 +10,9 @@
 
   // eslint-disable-next-line @typescript-eslint/require-await
   async function login() {
-    const success = false;
+    const success = true;
     if (success) {
+      loggedInUser.email = email;
       // eslint-disable-next-line @typescript-eslint/no-floating-promises
       goto("/donate");
     } else if (email === "" || password === "") {
