@@ -1,0 +1,59 @@
+<script lang="ts">
+  const candidateList = [
+    {
+      firstName: "Lisa",
+      lastName: "Simpson",
+      office: "President"
+    },
+    {
+      firstName: "Maggie",
+      lastName: "Simpson",
+      office: "President"
+    },
+    {
+      firstName: "Ned",
+      lastName: "Flanders",
+      office: "President"
+    }
+  ];
+
+  let amount = $state(0);
+  let selectedCandidate = $state("Simpson, Lisa");
+  let paymentMethods = ["paypal", "direct"];
+  let selectedMethod = $state("paypal");
+
+  // eslint-disable-next-line @typescript-eslint/require-await
+  async function donate() {
+    console.log(`Just donated: ${amount} to ${selectedCandidate} via ${selectedMethod} payment`);
+  }
+</script>
+
+<div>
+  <div class="field">
+    <label class="label" for="amount">Enter Amount:</label>
+    <input bind:value={amount} class="input" id="amount" name="amount" type="number" />
+  </div>
+  <div class="field">
+    <div class="control">
+      <p class="label">Select Payment Method:</p>
+      {#each paymentMethods as method (method)}
+        <input bind:group={selectedMethod} class="radio" type="radio" value={method} /> {method}
+      {/each}
+    </div>
+  </div>
+  <div class="field">
+    <label class="label" for="candidate">Select Candidate:</label>
+    <div class="select">
+      <select id="candidate" bind:value={selectedCandidate}>
+        {#each candidateList as candidate (`${candidate.lastName}, ${candidate.firstName}`)}
+          <option>{candidate.lastName}, {candidate.firstName}</option>
+        {/each}
+      </select>
+    </div>
+  </div>
+  <div class="field">
+    <div class="control">
+      <button onclick={() => donate()} class="button is-success is-fullwidth">Donate</button>
+    </div>
+  </div>
+</div>
