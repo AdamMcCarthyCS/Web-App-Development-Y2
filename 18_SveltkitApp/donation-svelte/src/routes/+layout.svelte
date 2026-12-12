@@ -1,18 +1,16 @@
 <script lang="ts">
+  import { loggedInUser } from "#lib/runes.svelte.js"
+  import Heading from "#lib/ui/Heading.svelte"
+  import Menu from "#lib/ui/Menu.svelte"
+
   let { children } = $props();
 </script>
 
-<div class="container">
-  <div class="container">
-    <div class="tabs notification is-primary">
-      <ul>
-        <li><a href="/">Start</a></li>
-        <li><a href="/login">Login</a></li>
-        <li><a href="/signup">Signup</a></li>
-        <li><a href="/about">About</a></li>
-      </ul>
-    </div>
-  </div>
-  <!-- eslint-disable-next-line @typescript-eslint/no-unsafe-call -->
+ <div class="container">
+  {#if loggedInUser.email}
+    <Menu/>
+    <Heading/>
+  {/if}
+ <!-- eslint-disable-next-line @typescript-eslint/no-unsafe-call -->
   {@render children()}
 </div>
