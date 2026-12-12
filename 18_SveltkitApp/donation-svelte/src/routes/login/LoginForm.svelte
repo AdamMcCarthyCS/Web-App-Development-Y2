@@ -1,7 +1,7 @@
 <script lang="ts">
   import { goto } from "$app/navigation";
-  import Message from "#lib/ui/Message.svelte";
   import UserCredentials from "#lib/ui/UserCredentials.svelte";
+  import CommonForm from "#lib/ui/CommonForm.svelte"
 
   let email = $state("");
   let password = $state("");
@@ -21,10 +21,9 @@
   }
 </script>
 
-<div class="box">
-  {#if message}
-    <Message {message} />
-  {/if}
-  <UserCredentials bind:email bind:password />
-  <button onclick={() => login()} class="button is-success is-fullwidth">Log In</button>
-</div>
+
+<CommonForm {message}>
+<UserCredentials bind:email bind:password/>
+<button onclick={() => login()} class="button is-success is-fullwidth">Log In</button>
+</CommonForm>
+
