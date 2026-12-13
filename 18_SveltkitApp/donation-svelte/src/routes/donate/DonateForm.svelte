@@ -1,6 +1,6 @@
 <script lang="ts">
   import Coordinates from "#lib/ui/Coordinates.svelte";
-
+  import { loggedInUser, donationList } from "#lib/runes.svelte.js"
   const candidateList = [
     {
       firstName: "Lisa",
@@ -28,8 +28,17 @@
 
   // eslint-disable-next-line @typescript-eslint/require-await
   async function donate() {
-    console.log(`Just donated: ${amount} to ${selectedCandidate} via ${selectedMethod} payment`);
+    const [lastName, firstName] = selectedCandidate.split(", ");
+
+    console.log(`Just donated: ${amount} to ${lastName}, ${firstName} selected via ${selectedMethod} payment`);
     console.log(`lat: ${lat}, lng: ${lng}`);
+
+    donationList.items.push({
+      amount,
+      candidate: {firstName, lastName},
+      method: selectedMethod,
+      donor: loggedInUser.email,
+    })
   }
 </script>
 
