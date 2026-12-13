@@ -12,6 +12,8 @@
   async function login() {
     const success = true;
     if (success) {
+      // lab18b question 1 - refreshing undoes the fact that the login function
+      // set the loggedInUser.email, svelte hot loads the page then without the menu
       loggedInUser.email = email;
       // eslint-disable-next-line @typescript-eslint/no-floating-promises
       goto("/donate");
