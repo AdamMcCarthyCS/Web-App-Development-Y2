@@ -1,6 +1,6 @@
 <script lang="ts">
-  import Coordinates from "#lib/ui/Coordinates.svelte"
-  
+  import Coordinates from "#lib/ui/Coordinates.svelte";
+
   const candidateList = [
     {
       firstName: "Lisa",
@@ -24,12 +24,12 @@
   let paymentMethods = ["paypal", "direct"];
   let selectedMethod = $state("paypal");
   let lat = $state(52.654144);
-  let lng = $state(-7.244788)
+  let lng = $state(-7.244788);
 
   // eslint-disable-next-line @typescript-eslint/require-await
   async function donate() {
     console.log(`Just donated: ${amount} to ${selectedCandidate} via ${selectedMethod} payment`);
-    console.log(`lat: ${lat}, lng: ${lng}`)
+    console.log(`lat: ${lat}, lng: ${lng}`);
   }
 </script>
 
@@ -56,7 +56,7 @@
       </select>
     </div>
   </div>
-  <Coordinates bind:lat bind:lng/>
+  <Coordinates bind:lat bind:lng />
   <div class="field">
     <div class="control">
       <button onclick={() => donate()} class="button is-success is-fullwidth">Donate</button>

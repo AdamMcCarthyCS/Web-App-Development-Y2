@@ -2,7 +2,7 @@
   import { goto } from "$app/navigation";
   import UserCredentials from "#lib/ui/UserCredentials.svelte";
   import UserDetails from "#lib/ui/UserDetails.svelte";
-  import CommonForm from "#lib/ui/CommonForm.svelte"
+  import CommonForm from "#lib/ui/CommonForm.svelte";
 
   let firstName = $state("");
   let lastName = $state("");
@@ -16,8 +16,8 @@
     if (success) {
       // eslint-disable-next-line @typescript-eslint/no-floating-promises
       goto("/donate");
-    } else if (firstName === "" || lastName === "" || email === "" || password === ""){
-      message = "Please enter a first name, last name, email, and password"
+    } else if (firstName === "" || lastName === "" || email === "" || password === "") {
+      message = "Please enter a first name, last name, email, and password";
     } else {
       message = "Error Trying to sign up";
     }

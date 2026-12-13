@@ -1,8 +1,8 @@
 <script lang="ts">
   import { goto } from "$app/navigation";
-  import { loggedInUser } from "#lib/runes.svelte.js"
+  import { loggedInUser } from "#lib/runes.svelte.js";
   import UserCredentials from "#lib/ui/UserCredentials.svelte";
-  import CommonForm from "#lib/ui/CommonForm.svelte"
+  import CommonForm from "#lib/ui/CommonForm.svelte";
 
   let email = $state("");
   let password = $state("");
@@ -23,9 +23,7 @@
   }
 </script>
 
-
 <CommonForm {message}>
-<UserCredentials bind:email bind:password/>
-<button onclick={() => login()} class="button is-success is-fullwidth">Log In</button>
+  <UserCredentials bind:email bind:password />
+  <button onclick={() => login()} class="button is-success is-fullwidth">Log In</button>
 </CommonForm>
-

@@ -2,7 +2,7 @@
   import type { Snippet } from "svelte";
   import Message from "#lib/ui/Message.svelte";
 
-  let {message, children}: {message: string, children: Snippet} = $props();
+  let { message, children }: { message: string; children: Snippet } = $props();
 </script>
 
 <div class="box">
