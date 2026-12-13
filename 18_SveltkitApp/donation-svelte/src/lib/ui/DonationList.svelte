@@ -1,5 +1,14 @@
 <script lang="ts">
   let { donations } = $props();
+  
+  function total() {
+    let sum = 0
+    for (const donation of donations) {
+      // eslint-disable-next-line @typescript-eslint/no-unsafe-member-access
+      sum += donation.amount;
+    }
+    return sum
+  }
 </script>
 
 <table class="table is-fullwidth">
@@ -30,4 +39,9 @@
       </tr>
     {/each}
   </tbody>
+  <tfoot>
+    <tr>
+      <th>Total: {total()}</th>
+    </tr>
+  </tfoot>
 </table>
